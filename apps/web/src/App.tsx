@@ -1,56 +1,49 @@
-function App() {
-  return (
-    <main
-      style={{
-        fontFamily: "Inter, Arial, sans-serif",
-        maxWidth: "960px",
-        margin: "0 auto",
-        padding: "3rem",
-        lineHeight: 1.6,
-      }}
-    >
-      <h1>🚀 ISPOS</h1>
+import { useEffect, useState } from "react";
+import "./App.css";
 
-      <p style={{ fontSize: "1.2rem", color: "#666" }}>
-        ISP Operating System
+type HealthResponse = {
+  status: string;
+  application: string;
+  version: string;
+  timestamp: string;
+};
+
+function App() {
+  const [health, setHealth] = useState<HealthResponse | null>(null);
+
+  useEffect(() => {
+    fetch(`${import.meta.env.VITE_API_URL}/health`)
+      .then((res) => res.json())
+      .then((data) => setHealth(data))
+      .catch(() => setHealth(null));
+  }, []);
+
+  return (
+    <div style={{ padding: "40px", fontFamily: "Arial" }}>
+      <h1>🚀 ISPOS</h1>
+      <h2>ISP Operating System</h2>
+
+      <hr />
+
+      <h3>System Status</h3>
+
+      <p>🟢 Frontend: Running</p>
+
+      <p>
+        {health ? "🟢 Backend API: Connected" : "🔴 Backend API: Offline"}
       </p>
 
-      <hr style={{ margin: "2rem 0" }} />
+      <p>
+        {health
+          ? `Version: ${health.version}`
+          : "Version: Unknown"}
+      </p>
 
-      <h2>System Status</h2>
+      <p>🟡 Database: Pending</p>
 
-      <table
-        style={{
-          width: "100%",
-          borderCollapse: "collapse",
-        }}
-      >
-        <tbody>
-          <tr>
-            <td>Frontend</td>
-            <td>✅ Running</td>
-          </tr>
+      <hr />
 
-          <tr>
-            <td>Backend API</td>
-            <td>⏳ Not Connected</td>
-          </tr>
-
-          <tr>
-            <td>Database</td>
-            <td>⏳ Pending</td>
-          </tr>
-
-          <tr>
-            <td>Version</td>
-            <td>0.1.0</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <hr style={{ margin: "2rem 0" }} />
-
-      <h2>Upcoming Modules</h2>
+      <h3>Upcoming Modules</h3>
 
       <ul>
         <li>👥 Customer Management</li>
@@ -61,13 +54,7 @@ function App() {
         <li>📊 Reports</li>
         <li>⚙️ Settings</li>
       </ul>
-
-      <hr style={{ margin: "2rem 0" }} />
-
-      <p>
-        <strong>ISPOS Development Environment</strong>
-      </p>
-    </main>
+    </div>
   );
 }
 
